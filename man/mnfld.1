@@ -1,0 +1,152 @@
+.TH MNFLD 1 "December 2026" "Manifold" "User Commands"
+.SH NAME
+mnfld \- keep terminal panes and tabs running across attachments
+.SH SYNOPSIS
+.B mnfld
+.RB [ \-c " " \fIpath\fR ]
+.RI [ session ]
+.br
+.B mnfld
+.RB [ \-c " " \fIpath\fR ]
+.B new
+.RI [ session ]
+.br
+.B mnfld
+.RB [ \-c " " \fIpath\fR ]
+.B attach
+.RB [ \-\-force ]
+.RI [ session ]
+.br
+.B mnfld forceattach
+.RI [ session ]
+.br
+.B mnfld list
+.br
+.B mnfld config check
+.I path
+.br
+.B mnfld theme check
+.I path
+.br
+.B mnfld
+.BR \-\-help " | " \-\-version
+.SH DESCRIPTION
+.B mnfld
+creates a named session or attaches to one that is already running.
+The default name is
+.BR main .
+Names contain 1 to 32 ASCII letters, digits, dots, hyphens or underscores.
+A local server owns the panes, their child processes and their scrollback.
+Detaching the client leaves the session running.
+.SH COMMANDS
+.TP
+.B new
+Create a session and fail if the name is already in use.
+.TP
+.B attach
+Attach to an existing session.
+Only one client can be attached at a time.
+.TP
+.BR "attach \-\-force" ", " forceattach
+Disconnect the old client and take over its session.
+.TP
+.B list
+List sessions visible to this user on the current host.
+.TP
+.BR "config check" ", " "theme check"
+Validate the specified file and exit.
+.SH OPTIONS
+.TP
+.BI "\-c, \-\-config " path
+Read runtime settings from this file.
+Place the option before the command or session name.
+.TP
+.B \-\-help
+Show usage and common key bindings.
+.TP
+.B \-\-version
+Print the version and the build identifier, if present.
+.SH DEFAULT KEYS
+Press and release the prefix before pressing the next key.
+.TP
+.B Ctrl-b % / Ctrl-b \(dq
+Split left and right or top and bottom.
+.TP
+.B Ctrl-b h, j, k, l
+Move focus left, down, up or right.
+Alt with the same letters moves focus directly.
+.TP
+.B Ctrl-b z
+Zoom the focused pane or restore the layout.
+.TP
+.B Ctrl-b x
+Close the focused pane.
+.TP
+.B Ctrl-b c, n, p, w
+Create a tab, go to the next or previous tab, or close the current tab.
+.TP
+.B Ctrl-b d
+Detach without closing panes.
+.TP
+.B Ctrl-t
+Preview tabs with the arrow keys.
+Enter accepts the choice and Escape restores the previous tab.
+Use r to rename a tab.
+.TP
+.B Ctrl-p
+Enter pane mode.
+Use [ or ] to swap the focused tiled pane to the left or right.
+.TP
+.B Ctrl-n
+Resize with the arrows or h, j, k, l.
+Use uppercase letters to shrink, then press Escape to finish.
+.TP
+.B Alt-p
+Open, hide or restore the popup layer.
+Alt-n adds a popup while that layer has focus.
+Otherwise Alt-n splits a tiled pane.
+.TP
+.B Ctrl-s
+Enter scrollback.
+Press /, type a query and press Enter.
+Use n and N to move between matches.
+Press Ctrl-s again to return to live output.
+.TP
+.B Ctrl-g
+Pass keys through to the focused application until Ctrl-g is pressed again.
+.SH FILES
+.TP
+.I $XDG_CONFIG_HOME/mnfld/mnfld.conf
+Optional runtime overrides.
+The default configuration directory is
+.IR $HOME/.config .
+.TP
+.I $XDG_CONFIG_HOME/mnfld/theme.conf
+Optional color overrides.
+.TP
+.I $XDG_RUNTIME_DIR/mnfld
+Per-user session sockets.
+The fallback directory is
+.IR /tmp/mnfld-UID .
+.SH ENVIRONMENT
+.TP
+.B SHELL
+Shell for new panes.
+Defaults to /bin/sh when unset.
+.TP
+.B MNFLD_CONFIG
+Runtime configuration file, overridden by the command-line option.
+.TP
+.B MNFLD_THEME
+Theme file for the attached client.
+.TP
+.B MNFLD
+Set to 1 inside panes.
+.SH EXAMPLES
+Start a session, detach with Ctrl-b d, then reattach from the same host and account.
+.PP
+.nf
+mnfld work
+mnfld list
+mnfld attach work
+.fi
