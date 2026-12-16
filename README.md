@@ -70,3 +70,11 @@ Start with the [default configuration](config/mnfld.conf) and the optional
 [Cyber theme](themes/cyber.conf). Both files support partial overrides.
 The [configuration guide](docs/CONFIGURATION.md) explains where to put each
 file and which settings apply when you reattach.
+
+## No warranty
+
+**This software is provided “as is.” Use it at your own risk.**
+
+To the extent permitted by applicable law, the authors disclaim all warranties,
+express or implied, including warranties of merchantability and fitness for a
+particular purpose.
